@@ -1,0 +1,21 @@
+{
+  "id": "oc-tunneled-c5-pickup-patch",
+  "name": "OpenCreator C5 Pickup Patch",
+  "version": "1.0.0",
+  "description": "Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).",
+  "author": "pappicio",
+  "repository": "https://github.com/pappicio/oc-c5-pickup-patch",
+  "tunneled": true,
+  "soc": false,
+  "scripts": {
+    "install": "install.sh",
+    "update": "update.sh",
+    "uninstall": "uninstall.sh"
+  },
+  "restart": [
+    "klipper"
+  ],
+  "klippy_extras": [
+    "oc_c5_pickup_patch.py"
+  ]
+}
