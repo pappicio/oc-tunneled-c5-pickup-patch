@@ -4,19 +4,18 @@
   "version": "1.0.0",
   "description": "Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).",
   "author": "pappicio",
-  "homepage": "https://github.com/pappicio/oc-c5-pickup-patch",
-  "klippy_extras": [
-    "oc_c5_pickup_patch.py"
-  ],
-  "restart": [
-    "klipper"
-  ],
+  "repository": "https://github.com/pappicio/oc-c5-pickup-patch",
+  "tunneled": true,
+  "soc": false,
   "scripts": {
     "install": "install.sh",
     "update": "update.sh",
     "uninstall": "uninstall.sh"
   },
-  "requires": {
-    "modes": ["sbc"]
-  }
+  "restart": [
+    "klipper"
+  ],
+  "klippy_extras": [
+    "oc_c5_pickup_patch.py"
+  ]
 }
