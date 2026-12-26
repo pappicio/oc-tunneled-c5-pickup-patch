@@ -2,6 +2,9 @@
 
 Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).
 
+> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
+> to prints, to property or to people caused by using it.
+
 **Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
 
 Loads as a Klipper extra (`[oc_c5_pickup_patch]`) and, on `klippy:connect`, replaces the toolchanger's `_pickup` and `C5_HOME_FOR_PRINT`.
