@@ -3,6 +3,10 @@
   "name": "OpenCreator C5 Pickup Patch",
   "version": "1.0.2",
   "description": "Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).",
+  "requires": {
+    "models": ["Creator5", "Creator5Pro"],
+    "modes": ["sbc"]
+  },
   "author": "pappicio",
   "repository": "https://github.com/pappicio/oc-c5-pickup-patch",
   "tunneled": true,
