@@ -2,8 +2,12 @@
 
 Homing before a print: when X and Y are already homed, no head is on the carriage and all four are docked, C5_HOME_FOR_PRINT homes only Z instead of X, Y and Z again. In every other case OpenCreator's own homing runs. Head pickup is OpenCreator's own, not changed.
 
-> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
-> to prints, to property or to people caused by using it.
+> **Disclaimer**
+>
+> This plugin is provided "as is", without warranty of any kind, express or implied. Whoever installs or uses it does so entirely at
+> their own risk and under their own full responsibility. To the maximum extent permitted by law, the author accepts no
+> liability of any kind for any damage, loss or injury, direct or indirect, to the printer, to prints, to property, to data or
+> to people, arising from installing it, using it or not being able to use it. By installing it you accept these terms.
 
 ```sh
 oc-plugin install https://github.com/pappicio/oc-tunneled-c5-pickup-patch
