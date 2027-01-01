@@ -1,25 +1,47 @@
-# OpenCreator C5 Pickup Patch
+# C5 Pickup Patch (tunneled)
 
-Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).
+Homing before a print: when X and Y are already homed, no head is on the carriage and all four are docked, C5_HOME_FOR_PRINT homes only Z instead of X, Y and Z again. In every other case OpenCreator's own homing runs. Head pickup is OpenCreator's own, not changed.
 
 > **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
 > to prints, to property or to people caused by using it.
 
-**Tunneled mode only** (`"tunneled": true`, `"soc": false` in `opencreator-plugin.json`): it runs on the SBC that hosts Klipper and Moonraker.
+```sh
+oc-plugin install https://github.com/pappicio/oc-tunneled-c5-pickup-patch
+```
 
-Loads as a Klipper extra (`[oc_c5_pickup_patch]`) and, on `klippy:connect`, replaces the toolchanger's `_pickup` and `C5_HOME_FOR_PRINT`.
+It is installed **on the SBC** and works in **tunneled mode**, where Klipper and Moonraker run on the SBC. In SoC mode they run on the printer: there the same is done by [oc-c5-pickup-patch](https://github.com/pappicio/oc-c5-pickup-patch). With both modes in use, install both.
+
+## What it does
+
+It changes one command, `C5_HOME_FOR_PRINT`, which the print start runs before the bed mesh and the first head.
+
+| State when the command runs | Without the plugin | With the plugin |
+|---|---|---|
+| X and Y homed, no head on the carriage, all four heads in their docks | homes X, Y and Z | homes **only Z** |
+| X or Y not homed | homes X, Y and Z | the same |
+| A head is still on the carriage | puts it back in its dock, then homes Z | the same |
+| A head is neither on the carriage nor in its dock | stops with an error | the same |
+
+The last three are OpenCreator's own command, called as it is: when OpenCreator changes it, this plugin follows.
+
+**What it does not do any more.** Until 1.2.0 this patch also replaced the whole sequence that picks up a head with a copy of an
+older one. OpenCreator's sequence has gone on since: it tries again when a head stays in its dock, waits for the carriage to
+settle before locking, applies the thermal Z correction to a head picked up during a print, and has the gentle tool change. The
+copy took all of this away, so it is gone. The name of the plugin has stayed.
+
+Nothing is written in Klipper's files: the command is replaced in memory when Klipper starts. In `klippy.log`:
+`oc_c5_pickup_patch: C5_HOME_FOR_PRINT homes only Z when X and Y are homed`.
+
+Needs the `creator5_toolchanger` object of OpenCreator's Klipper.
 
 ## What install does
-- Links `oc_c5_pickup_patch.py` into `~/klipper/klippy/extras/` and hides it from git status (`.git/info/exclude`).
-- Adds a `klipper.service` drop-in (`oc-c5-pickup-patch.conf`) that restores the link at every start, in case an update removed it.
-- Has its section, `[oc_c5_pickup_patch]`, in `config/oc_c5_pickup_patch.cfg`, that `oc-plugin` links into the Klipper config. Until 1.0.3 it was in `my-printer.cfg`: the update takes it away from there, after a backup.
-- Restarts `klipper`.
 
-Uninstalling, or disabling it, takes module and section away together.
+- `oc-plugin` links `oc_c5_pickup_patch.py` into Klipper, and puts the link back at every start.
+- Its section `[oc_c5_pickup_patch]` is in `config/oc_c5_pickup_patch.cfg`, linked into the Klipper config: nothing is written in `printer.cfg` or `my-printer.cfg`.
+- Older versions had the section in `my-printer.cfg`: it is taken away from there, after a backup.
+- Restarts Klipper.
 
-Needs the `creator5_toolchanger` Klipper object (klipper-c5). If the old combined `oc_c5_patches` is installed, uninstall it first: the installer refuses otherwise.
-
-All paths come from the installing user's `$HOME`. Set `OC_NO_RESTART=1` to skip the service restart.
+Disabling or removing the plugin takes all of it away, and the printer works as before.
 
 ## What it installs or checks
 

@@ -1,16 +1,18 @@
 {
   "id": "oc-tunneled-c5-pickup-patch",
   "name": "OpenCreator C5 Pickup Patch",
-  "version": "1.2.0",
-  "description": "Tunneled only: runtime patch of the Creator 5 toolchanger (tool pickup and C5_HOME_FOR_PRINT).",
+  "version": "1.3.0",
+  "description": "Homing before a print: when X and Y are already homed, no head is on the carriage and all four are docked, C5_HOME_FOR_PRINT homes only Z instead of X, Y and Z again. In every other case OpenCreator's own homing runs. Head pickup is OpenCreator's own, not changed.",
   "requires": {
-    "models": ["Creator5", "Creator5Pro"],
-    "modes": ["sbc"]
+    "models": [
+      "Creator5",
+      "Creator5Pro"
+    ],
+    "modes": [
+      "sbc"
+    ]
   },
   "author": "pappicio",
-  "repository": "https://github.com/pappicio/oc-c5-pickup-patch",
-  "tunneled": true,
-  "soc": false,
   "scripts": {
     "install": "install.sh",
     "update": "update.sh",
@@ -22,5 +24,6 @@
   "klippy_extras": [
     "oc_c5_pickup_patch.py"
   ],
-  "klipper_config": "config/oc_c5_pickup_patch.cfg"
+  "klipper_config": "config/oc_c5_pickup_patch.cfg",
+  "homepage": "https://github.com/pappicio/oc-tunneled-c5-pickup-patch"
 }
